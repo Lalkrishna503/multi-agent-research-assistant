@@ -1,0 +1,10 @@
+google-genai
+python-dotenv
+streamlit
+langgraph
+beautifulsoup4
+requests
+tavily-python
+pypdf
+python-docx
+reportlab
