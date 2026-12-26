@@ -38,9 +38,43 @@ An AI-powered academic research assistant built using Python, Google Gemini, and
 
 ## Project Architecture
 
-The application follows this workflow:
+The application uses a sequential multi-agent workflow orchestrated by LangGraph.
 
-Research Agent → Analysis Agent → Fact-Checking Agent → Writing Agent → Evaluator Agent
+```mermaid
+flowchart TD
+    A([User Input: Research Topic]) --> B[Research Agent]
+    B --> C[Analysis Agent]
+    C --> D[Fact-Checking Agent]
+    D --> E[Writing Agent]
+    E --> F[Evaluator Agent]
+    F --> G([Final Research Paper])
+
+    H[(Tavily Web Search)] --> B
+    B --> I[Webpage Content Extraction]
+    I --> B
+
+    J[Google Gemini API] -.-> B
+    J -.-> C
+    J -.-> D
+    J -.-> E
+    J -.-> F
+
+    G --> K[Streamlit Interface]
+    K --> L[Word Export]
+    K --> M[PDF Export]
+```
+
+### Agent Responsibilities
+
+1. **Research Agent:** Searches the web and extracts relevant information.
+2. **Analysis Agent:** Identifies findings, benefits, limitations, and patterns.
+3. **Fact-Checking Agent:** Compares research claims against extracted evidence.
+4. **Writing Agent:** Generates the customized academic research paper.
+5. **Evaluator Agent:** Scores the final paper and provides improvement suggestions.
+
+### Workflow Orchestration
+
+LangGraph manages the execution and communication between the five specialized agents. Google Gemini powers their AI tasks, while Streamlit provides the interactive user interface.
 
 ## Installation
 
